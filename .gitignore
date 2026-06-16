@@ -1,0 +1,11 @@
+.env
+venv/
+venvnew/
+node_modules/
+__pycache__/
+*.pyc
+dist/
+build/
+generated/
+.vscode/
+*.log

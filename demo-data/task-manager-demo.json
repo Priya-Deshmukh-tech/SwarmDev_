@@ -1,0 +1,206 @@
+{
+  "_comment": "Pre-built demo flow for 'Build a task management web app'. Use this when DEMO_MODE=true to skip LLM calls and show a polished pre-recorded run. This is the recommended approach for hackathon demos to avoid API latency and rate limits during the live presentation.",
+  
+  "project_id": "demo-001",
+  "requirement": "Build a task management web app",
+  
+  "pipeline_events": [
+    {
+      "delay_ms": 500,
+      "type": "status",
+      "data": {
+        "message": "🚀 Swarm activated for: 'Build a task management web app'",
+        "agent": "orchestrator",
+        "stage": "init"
+      }
+    },
+    {
+      "delay_ms": 1200,
+      "type": "agent_start",
+      "data": {
+        "agent": "analyst",
+        "stage": "analyze",
+        "attempt": 1,
+        "message": "📋 Analyzing requirements and creating specification..."
+      }
+    },
+    {
+      "delay_ms": 3000,
+      "type": "agent_complete",
+      "data": {
+        "agent": "analyst",
+        "stage": "analyze",
+        "output_preview": "Keys: ['project_name', 'core_features', 'pages', 'api_endpoints', 'data_models']"
+      }
+    },
+    {
+      "delay_ms": 1000,
+      "type": "agent_start",
+      "data": {
+        "agent": "architect",
+        "stage": "architect",
+        "attempt": 1,
+        "message": "🏗️ Designing system architecture..."
+      }
+    },
+    {
+      "delay_ms": 3500,
+      "type": "approval_needed",
+      "data": {
+        "stage": "architect",
+        "message": "Architecture design ready. Review before generating code.",
+        "data": {
+          "tech_stack": {
+            "frontend": "React + Tailwind CSS",
+            "backend": "FastAPI + Python 3.11",
+            "database": "SQLite + SQLAlchemy",
+            "deployment": "Azure App Service + Docker"
+          },
+          "pages": ["Dashboard", "Task List", "Task Detail", "Login"],
+          "api_endpoints": 8
+        }
+      }
+    },
+    {
+      "delay_ms": 2000,
+      "type": "agent_start",
+      "data": {
+        "agent": "frontend_dev",
+        "stage": "frontend",
+        "attempt": 1,
+        "message": "⚛️ Generating React frontend components..."
+      }
+    },
+    {
+      "delay_ms": 5000,
+      "type": "agent_complete",
+      "data": {
+        "agent": "frontend_dev",
+        "stage": "frontend",
+        "output_preview": "Generated 7 files: App.jsx, Dashboard.jsx, TaskList.jsx, TaskCard.jsx, Navbar.jsx, api.js, index.css"
+      }
+    },
+    {
+      "delay_ms": 800,
+      "type": "agent_start",
+      "data": {
+        "agent": "backend_dev",
+        "stage": "backend",
+        "attempt": 1,
+        "message": "🐍 Generating FastAPI backend..."
+      }
+    },
+    {
+      "delay_ms": 4500,
+      "type": "agent_complete",
+      "data": {
+        "agent": "backend_dev",
+        "stage": "backend",
+        "output_preview": "Generated 5 files: main.py, models.py, schemas.py, routes/tasks.py, database.py"
+      }
+    },
+    {
+      "delay_ms": 800,
+      "type": "agent_start",
+      "data": {
+        "agent": "qa_tester",
+        "stage": "test",
+        "attempt": 1,
+        "message": "🧪 Writing and running test suite..."
+      }
+    },
+    {
+      "delay_ms": 3000,
+      "type": "agent_complete",
+      "data": {
+        "agent": "qa_tester",
+        "stage": "test",
+        "output_preview": "12 tests — 10 passed, 2 failed. Activating Debugger."
+      }
+    },
+    {
+      "delay_ms": 600,
+      "type": "agent_start",
+      "data": {
+        "agent": "debugger",
+        "stage": "debug",
+        "attempt": 1,
+        "message": "🔍 Analyzing failures and patching code..."
+      }
+    },
+    {
+      "delay_ms": 2500,
+      "type": "agent_complete",
+      "data": {
+        "agent": "debugger",
+        "stage": "debug",
+        "output_preview": "Root cause: missing 'user_id' field in task creation schema. Patched routes/tasks.py and schemas.py."
+      }
+    },
+    {
+      "delay_ms": 800,
+      "type": "approval_needed",
+      "data": {
+        "stage": "deploy",
+        "message": "Ready to deploy to Azure App Service. Approve?",
+        "data": {
+          "estimated_url": "https://taskmaster-app.azurewebsites.net",
+          "services": ["Azure App Service", "Azure Container Registry"]
+        }
+      }
+    },
+    {
+      "delay_ms": 1000,
+      "type": "agent_start",
+      "data": {
+        "agent": "devops",
+        "stage": "deploy",
+        "attempt": 1,
+        "message": "🚢 Generating deployment configuration..."
+      }
+    },
+    {
+      "delay_ms": 2000,
+      "type": "agent_complete",
+      "data": {
+        "agent": "devops",
+        "stage": "deploy",
+        "output_preview": "Generated: Dockerfile, docker-compose.yml, .github/workflows/deploy.yml"
+      }
+    },
+    {
+      "delay_ms": 800,
+      "type": "agent_start",
+      "data": {
+        "agent": "doc_writer",
+        "stage": "document",
+        "attempt": 1,
+        "message": "📝 Writing documentation..."
+      }
+    },
+    {
+      "delay_ms": 2000,
+      "type": "agent_complete",
+      "data": {
+        "agent": "doc_writer",
+        "stage": "document",
+        "output_preview": "Generated README.md and docs/API.md"
+      }
+    },
+    {
+      "delay_ms": 500,
+      "type": "pipeline_complete",
+      "data": {
+        "message": "🎉 Project generated successfully!",
+        "download_url": "/api/projects/demo-001/download",
+        "deploy_url": "https://taskmaster-app.azurewebsites.net",
+        "stats": {
+          "files_generated": 14,
+          "lines_of_code": 847,
+          "tests_written": 12,
+          "time_elapsed_seconds": 28
+        }
+      }
+    }
+  ]
+}
